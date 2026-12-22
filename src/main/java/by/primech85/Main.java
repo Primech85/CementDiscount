@@ -3,6 +3,7 @@ package by.primech85;
 import by.primech85.adapters.OrderAdapter;
 import by.primech85.adapters.OrderSource;
 import by.primech85.entity.PromotionSettings;
+import by.primech85.fileIO.OrderWriter;
 import by.primech85.service.PromotionService;
 import by.primech85.validator.InputValidator;
 
@@ -36,14 +37,9 @@ public class Main {
             OrderSource source = new OrderAdapter(path.toString(), separator);
             PromotionService service = new PromotionService(settings, source);
 
-            Map<String, BigDecimal> companyBill =
-                    service.calculatePromotion();
-
-            System.out.println("\nРезультаты расчёта:");
-
-            companyBill.forEach((company, total) ->
-                    System.out.println(company + ": " + total)
-            );
+            Map<String, BigDecimal> companyBill = service.calculatePromotion();
+            OrderWriter writer = new OrderWriter();
+            writer.write("files/result.txt", companyBill);
         }
     }
 }
