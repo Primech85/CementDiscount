@@ -7,6 +7,7 @@ import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.regex.Pattern;
 
 public class OrderAdapter implements OrderSource {
     private final OrderReader reader = new OrderReader();
@@ -23,7 +24,7 @@ public class OrderAdapter implements OrderSource {
         List<Order> orders = new ArrayList<>();
         List<String> subOrders = reader.readLines(path);
         for (String line : subOrders) {
-            String[] parts = line.split(separated);
+            String[] parts = line.split(Pattern.quote(separated));
             LocalDateTime time = LocalDateTime.parse(parts[0]);
             String name = parts[1];
             BigDecimal total = BigDecimal.valueOf(Long.parseLong(parts[2]));
