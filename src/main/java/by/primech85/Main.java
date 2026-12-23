@@ -1,11 +1,11 @@
 package by.primech85;
 
-import by.primech85.adapters.OrderAdapter;
 import by.primech85.adapters.OrderSource;
-import by.primech85.entity.PromotionSettings;
-import by.primech85.fileIO.OrderWriter;
+import by.primech85.adapters.impl.OrderAdapter;
+import by.primech85.domain.config.PromotionSettings;
 import by.primech85.service.PromotionService;
-import by.primech85.validator.InputValidator;
+import by.primech85.utils.InputValidator;
+import by.primech85.utils.OrderWriter;
 
 import java.math.BigDecimal;
 import java.nio.file.Path;

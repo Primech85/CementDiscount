@@ -1,8 +1,7 @@
-package by.primech85.entity;
+package by.primech85.domain;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
-import java.util.Objects;
 
 public class Order {
     private LocalDateTime time;
@@ -37,17 +36,5 @@ public class Order {
 
     public void setTotalCement(BigDecimal totalCement) {
         this.totalCement = totalCement;
-    }
-
-    @Override
-    public boolean equals(Object o) {
-        if (o == null || getClass() != o.getClass()) return false;
-        Order order = (Order) o;
-        return Objects.equals(time, order.time) && Objects.equals(nameCompany, order.nameCompany) && Objects.equals(totalCement, order.totalCement);
-    }
-
-    @Override
-    public int hashCode() {
-        return Objects.hash(time, nameCompany, totalCement);
     }
 }

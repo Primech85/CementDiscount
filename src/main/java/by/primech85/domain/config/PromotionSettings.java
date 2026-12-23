@@ -1,4 +1,4 @@
-package by.primech85.entity;
+package by.primech85.domain.config;
 
 import java.math.BigDecimal;
 

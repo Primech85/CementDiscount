@@ -1,18 +1,18 @@
 package by.primech85.service;
 
 import by.primech85.adapters.OrderSource;
-import by.primech85.entity.Order;
-import by.primech85.entity.PromotionSettings;
-import by.primech85.sort.TimeComparator;
+import by.primech85.domain.Order;
+import by.primech85.domain.config.PromotionSettings;
 
 import java.math.BigDecimal;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 
 public class PromotionService {
     private final PromotionSettings promotionSettings;
     private final OrderSource source;
-    private final TimeComparator tcomp = new TimeComparator();
+    private static final TimeComparator tcomp = new TimeComparator();
 
     public PromotionService(PromotionSettings promotionSettings, OrderSource source) {
         this.promotionSettings = promotionSettings;
@@ -40,5 +40,12 @@ public class PromotionService {
             }
         }
         return companyBill;
+    }
+
+    private static class TimeComparator implements Comparator<Order> {
+        @Override
+        public int compare(Order o1, Order o2) {
+            return o1.getTime().compareTo(o2.getTime());
+        }
     }
 }

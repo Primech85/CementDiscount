@@ -1,4 +1,4 @@
-package by.primech85.fileIO;
+package by.primech85.utils;
 
 import java.io.BufferedWriter;
 import java.io.IOException;
@@ -15,8 +15,7 @@ public class OrderWriter {
                 writer.newLine();
             }
         } catch (IOException e) {
-            System.out.println("Ошибка записи в файл: " + e.getMessage());
-            throw new RuntimeException(e);
+            throw new RuntimeException("Ошибка записи в файл: " + e.getMessage());
         }
         System.out.println("Данные успешно записались");
     }

@@ -1,4 +1,4 @@
-package by.primech85.validator;
+package by.primech85.utils;
 
 import java.math.BigDecimal;
 import java.nio.file.Files;

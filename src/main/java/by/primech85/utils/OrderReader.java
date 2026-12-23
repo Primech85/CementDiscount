@@ -1,4 +1,4 @@
-package by.primech85.fileIO;
+package by.primech85.utils;
 
 import java.io.BufferedReader;
 import java.io.FileNotFoundException;
