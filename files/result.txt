@@ -1,0 +1,12 @@
+Pyramid - 656500.00
+Preparatory - 1284600.00
+Electricity - 312800.00
+Industrial - 792000.00
+Power Engineer - 3421400.00
+Mosque - 2484000.00
+Carryover - 2818650.00
+Fossil - 1372000.00
+Resident - 561000.00
+Atomic - 1000000.00
+Recovery - 567000.0
+Ancillary - 3000000
